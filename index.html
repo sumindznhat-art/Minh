@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINH DZ VIP</title>
+
+<style>
+:root{
+  --blue:#60a5fa;
+  --blue-light:#93c5fd;
+  --dark:#0b1220;
+  --gray:#1e293b;
+  --gray-light:#cbd5e1;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+  background:linear-gradient(180deg,#0b1220,#000814);
+  color:var(--gray-light);
+  overflow-x:hidden;
+}
+.container{
+  max-width:390px;
+  margin:auto;
+  padding:16px;
+  min-height:100vh;
+}
+.header{
+  background:linear-gradient(135deg,#111827,#0f172a);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  border:1px solid rgba(96,165,250,.3);
+  box-shadow:0 0 25px rgba(96,165,250,.15);
+  animation:fadeDown .8s ease;
+}
+.header h1{
+  margin:0;
+  font-size:24px;
+  font-weight:900;
+  color:var(--blue-light);
+  text-shadow:0 0 10px rgba(147,197,253,.6);
+}
+.card{
+  margin-top:16px;
+  background:var(--gray);
+  border-radius:20px;
+  padding:16px;
+  border:1px solid rgba(96,165,250,.25);
+  box-shadow:0 0 20px rgba(96,165,250,.08);
+  animation:fadeUp .8s ease;
+  transition:.4s;
+}
+input{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #334155;
+  background:var(--dark);
+  color:#fff;
+  font-size:15px;
+}
+input::placeholder{
+  color:#64748b;
+}
+input:focus{
+  outline:none;
+  border-color:var(--blue-light);
+  box-shadow:0 0 20px rgba(147,197,253,.6);
+}
+button{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  background:linear-gradient(90deg,var(--blue-light),var(--blue));
+  color:#000;
+  font-weight:800;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(96,165,250,.6);
+}
+.validation{
+  margin-top:10px;
+  font-size:14px;
+  color:#64748b;
+}
+.loading{
+  display:none;
+  text-align:center;
+  padding:20px 0;
+}
+.spinner{
+  width:45px;
+  height:45px;
+  border:4px solid #334155;
+  border-top:4px solid var(--blue-light);
+  border-radius:50%;
+  margin:auto;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.prediction-item{
+  padding:20px;
+  border-radius:18px;
+  background:var(--dark);
+  margin-top:20px;
+  border:1px solid rgba(96,165,250,.3);
+  box-shadow:0 0 20px rgba(96,165,250,.15);
+  transform:translateY(20px);
+  opacity:0;
+  animation:fadeUp .6s forwards;
+}
+.prediction-label{
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.prediction-value{
+  font-size:36px;
+  font-weight:900;
+  margin-bottom:10px;
+  color:var(--blue-light);
+}
+.prediction-bar{
+  width:100%;
+  height:12px;
+  background:#1e293b;
+  border-radius:999px;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--blue-light),var(--blue));
+  width:0%;
+  transition:width 1s;
+}
+.final-result{
+  margin-top:25px;
+  padding:20px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  text-align:center;
+  font-size:22px;
+  font-weight:900;
+  color:var(--blue-light);
+  border:1px solid rgba(96,165,250,.5);
+  opacity:0;
+  transform:scale(.9);
+  transition:.5s;
+}
+.final-result.show{
+  opacity:1;
+  transform:scale(1);
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<header class="header">
+<h1>MINH TOOL MD5</h1>
+<p>TOOL MD5 VIP </p>
+</header>
+
+<div class="card">
+<input type="text" id="md5-input" placeholder="Nhập 32 ký tự MD5..." maxlength="32">
+<div class="validation" id="validation">
+Nhập đủ 32 ký tự MD5 để dự đoán
+</div>
+<button id="predict-btn">DỰ ĐOÁN</button>
+</div>
+
+<div class="card" id="results-section" style="display:none;">
+<div class="loading" id="loading">
+<div class="spinner"></div>
+<p>Đang phân tích...</p>
+</div>
+
+<div id="results-content" style="display:none;">
+<div class="prediction-item">
+<div class="prediction-label">TÀI</div>
+<div class="prediction-value" id="tai-value">0%</div>
+<div class="prediction-bar">
+<div class="bar-fill" id="tai-bar"></div>
+</div>
+</div>
+
+<div class="prediction-item">
+<div class="prediction-label">XỈU</div>
+<div class="prediction-value" id="xiu-value">0%</div>
+<div class="prediction-bar">
+<div class="bar-fill" id="xiu-bar"></div>
+</div>
+</div>
+
+<div class="final-result" id="final-result">
+KẾT QUẢ: --
+</div>
+</div>
+</div>
+</div>
+
+
+    <script>
+        // Optimized MD5 Analysis Algorithm
+        class MD5Analyzer {
+            constructor() {
+                this.stats = {
+                    energy: 0,
+                    moduloScore: 0,
+                    entropy: 0,
+                    mirrorScore: 0
+                };
+            }
+
+            validate(md5) {
+                return /^[a-f0-9]{32}$/i.test(md5);
+            }
+
+            analyze(md5) {
+                md5 = md5.toLowerCase();
+                const hexVals = new Array(32);
+                for (let i = 0; i < 32; i++) {
+                    hexVals[i] = parseInt(md5[i], 16);
+                }
+
+                let tai = 0, xiu = 0;
+
+                // Layer 1: Hex Energy Dynamic
+                const energy = hexVals.reduce((a, b) => a + b, 0);
+                this.stats.energy = energy;
+                const diff = energy - 240;
+                
+                if (diff > 0) {
+                    tai += Math.min(5, diff / 12);
+                } else {
+                    xiu += Math.min(5, Math.abs(diff) / 12);
+                }
+
+                // Layer 2: Multi Modulo Vector
+                let moduloScore = 0;
+                const mods = [3, 5, 7];
+                const weights = [1.5, 1.5, 2];
+                
+                mods.forEach((m, i) => {
+                    const r = energy % m;
+                    moduloScore += r;
+                    if (r >= Math.floor(m / 2)) {
+                        tai += weights[i];
+                    } else {
+                        xiu += weights[i];
+                    }
+                });
+                this.stats.moduloScore = Math.round(moduloScore);
+
+                // Layer 3: Bit Entropy
+                const bigIntVal = BigInt('0x' + md5);
+                const bits = bigIntVal.toString(2).padStart(128, '0');
+                const ones = (bits.match(/1/g) || []).length;
+                const entropy = Math.abs(ones - 64) / 64;
+                this.stats.entropy = Math.round(entropy * 100);
+                
+                if (ones > 64) {
+                    tai += 4 * entropy;
+                } else {
+                    xiu += 4 * entropy;
+                }
+
+                // Layer 4: Hex Cluster
+                let streak = 1, maxStreak = 1;
+                for (let i = 1; i < 32; i++) {
+                    if (md5[i] === md5[i - 1]) {
+                        streak++;
+                        if (streak > maxStreak) maxStreak = streak;
+                    } else {
+                        streak = 1;
+                    }
+                }
+                
+                if (maxStreak >= 3) {
+                    tai += maxStreak;
+                } else {
+                    xiu += 2;
+                }
+
+                // Layer 5: Mirror Phase
+                let mirrorScore = 0;
+                for (let i = 0; i < 16; i++) {
+                    mirrorScore += Math.abs(hexVals[i] - hexVals[31 - i]);
+                }
+                this.stats.mirrorScore = mirrorScore;
+                
+                if (mirrorScore > 80) {
+                    tai += 3;
+                } else {
+                    xiu += 3;
+                }
+
+                // Layer 6: Logistic Balance
+                const delta = tai - xiu;
+                const balance = 1 / (1 + Math.exp(-delta / 4));
+                tai = tai * balance;
+                xiu = xiu * (1 - balance);
+
+                // Calculate percentages
+                const total = tai + xiu;
+                let taiPct = Math.round((tai / total) * 1000) / 10;
+                let xiuPct = Math.round((1000 - taiPct * 10)) / 10;
+
+                // Prevent 50/50 split
+                if (taiPct === 50.0) {
+                    taiPct = 51.0;
+                    xiuPct = 49.0;
+                }
+
+                return {
+                    tai: taiPct,
+                    xiu: xiuPct,
+                    suggestion: taiPct > xiuPct ? "TÀI" : "XỈU"
+                };
+            }
+
+            getStats() {
+                return this.stats;
+            }
+        }
+
+        // UI Controller
+        class MD5OracleUI {
+            constructor() {
+                this.analyzer = new MD5Analyzer();
+                this.initElements();
+                this.bindEvents();
+            }
+}
+
+const analyzer=new MD5Analyzer();
+const input=document.getElementById("md5-input");
+const validation=document.getElementById("validation");
+const btn=document.getElementById("predict-btn");
+const results=document.getElementById("results-section");
+const loading=document.getElementById("loading");
+const content=document.getElementById("results-content");
+const taiValue=document.getElementById("tai-value");
+const xiuValue=document.getElementById("xiu-value");
+const taiBar=document.getElementById("tai-bar");
+const xiuBar=document.getElementById("xiu-bar");
+const finalBox=document.getElementById("final-result");
+
+btn.addEventListener("click",function(){
+const md5=input.value.trim();
+if(!analyzer.validate(md5)){
+validation.innerHTML="MD5 không hợp lệ";
+return;
+}
+validation.innerHTML="✓ Hợp lệ";
+results.style.display="block";
+loading.style.display="block";
+content.style.display="none";
+finalBox.classList.remove("show");
+
+setTimeout(()=>{
+const result=analyzer.analyze(md5);
+loading.style.display="none";
+content.style.display="block";
+taiValue.textContent=result.tai+"%";
+xiuValue.textContent=result.xiu+"%";
+taiBar.style.width=result.tai+"%";
+xiuBar.style.width=result.xiu+"%";
+finalBox.textContent="KẾT QUẢ: "+(result.tai>=result.xiu?"TÀI":"XỈU");
+finalBox.classList.add("show");
+},1200);
+});
+</script>
+
+</body>
+</html> 
